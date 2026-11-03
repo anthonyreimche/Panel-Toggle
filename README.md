@@ -7,7 +7,7 @@ Hold-to-preview visibility buttons for every Safelight Develop panel.
 Installs a small eye button in the header of every Develop panel that has an
 effect the renderer can switch off:
 
-- the built-in adjustment panels — White Balance, Basic, Tone Curve, Color
+- the built-in adjustment panels — White Balance, Basic, Tone Curve, Colour
   Grading, Detail, Lens Correction, Effects, HSL, Masking, Heal
 - Crop & Straighten and Transform (preview the un-cropped / un-transformed
   frame, so you can see exactly what the framing is doing)
@@ -42,6 +42,6 @@ It is deliberately *hold*, not click:
 Safelight with the `registerPanelHeaderAccessory` extension API (panel
 header accessories + per-panel preview-off).
 
-## License
+## Licence
 
 MIT — see [LICENSE](LICENSE).

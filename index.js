@@ -87,6 +87,21 @@ export function activate(api) {
       try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
       setOff(false);
     };
+    const isHoldKey = (e) => e.key === " " || e.key === "Enter";
+    const keyPress = (e) => {
+      if (!isHoldKey(e)) return;
+      // Space would scroll the dock and Enter would click; a held Space also
+      // means pan to the canvas, so neither may reach the app.
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) setOff(true);
+    };
+    const keyRelease = (e) => {
+      if (!isHoldKey(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setOff(false);
+    };
 
     const label = held
       ? `Previewing “${title}” off — release to restore`
@@ -103,6 +118,9 @@ export function activate(api) {
         onPointerUp: release,
         onPointerCancel: release,
         onLostPointerCapture: () => setOff(false),
+        onKeyDown: keyPress,
+        onKeyUp: keyRelease,
+        onBlur: () => setOff(false),
         // A hold can end in a click; swallow it so nothing else reacts.
         onClick: (e) => e.stopPropagation(),
         onContextMenu: (e) => e.preventDefault(),
@@ -117,7 +135,7 @@ export function activate(api) {
           cursor: "pointer",
           lineHeight: 0,
           touchAction: "none",
-          color: held ? "var(--color-text-muted)" : "var(--color-text-secondary)",
+          color: held ? "var(--color-text-primary)" : "var(--color-text-secondary)",
         },
       },
       held ? eyeOff(h) : eyeOpen(h),
