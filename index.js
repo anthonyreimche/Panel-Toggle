@@ -3,7 +3,7 @@
 //
 // Adds a preview-off "eye" to every Develop panel header that has an effect the
 // renderer can neutralize — the built-in adjustment panels (White Balance,
-// Basic, Tone Curve, Color Grading, Detail, Lens Correction, Effects, HSL,
+// Basic, Tone Curve, Colour Grading, Detail, Lens Correction, Effects, HSL,
 // Masking, Heal), Crop & Straighten, Transform, and any installed extension
 // panel whose extension owns a GPU stage.
 //
