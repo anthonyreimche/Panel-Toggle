@@ -74,6 +74,9 @@ export function activate(api) {
     if (!show) return null;
 
     const press = (e) => {
+      // Right and middle presses fall through to the header, so right-click
+      // opens its menu as it does on the header's Pin and Close buttons.
+      if (e.button !== 0) return;
       // Stop the header from treating this as the start of a panel drag.
       e.stopPropagation();
       e.preventDefault();
@@ -90,8 +93,9 @@ export function activate(api) {
     const isHoldKey = (e) => e.key === " " || e.key === "Enter";
     const keyPress = (e) => {
       if (!isHoldKey(e)) return;
-      // Space would scroll the dock and Enter would click; a held Space also
-      // means pan to the canvas, so neither may reach the app.
+      // Space would scroll the dock and Enter would click. Core's Space zoom
+      // listens on window in the capture phase, before this runs; the button's
+      // data-keyboard-capture is what keeps it out.
       e.preventDefault();
       e.stopPropagation();
       if (!e.repeat) setOff(true);
@@ -108,12 +112,14 @@ export function activate(api) {
       : `Hold to preview “${title}” off`;
 
     return h(
-      "button",
+      api.ui.Button,
       {
-        type: "button",
+        size: "icon",
+        variant: "header",
         title: label,
         "aria-label": label,
         "aria-pressed": held,
+        "data-keyboard-capture": "",
         onPointerDown: press,
         onPointerUp: release,
         onPointerCancel: release,
@@ -125,17 +131,8 @@ export function activate(api) {
         onClick: (e) => e.stopPropagation(),
         onContextMenu: (e) => e.preventDefault(),
         style: {
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "transparent",
-          border: "none",
-          padding: 0,
-          margin: 0,
-          cursor: "pointer",
-          lineHeight: 0,
           touchAction: "none",
-          color: held ? "var(--color-text-primary)" : "var(--color-text-secondary)",
+          color: held ? "var(--color-text-primary)" : undefined,
         },
       },
       held ? eyeOff(h) : eyeOpen(h),

@@ -39,8 +39,8 @@ It is deliberately *hold*, not click:
 
 ## Requirements
 
-Safelight with the `registerPanelHeaderAccessory` extension API (panel
-header accessories + per-panel preview-off).
+Safelight 3.2.9 or later (panel header accessories, per-panel preview-off and
+the kit's header icon button).
 
 ## Licence
 
