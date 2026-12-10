@@ -58,7 +58,7 @@ export function activate(api) {
   // identity. Returns null for panels with no previewable effect or outside the
   // Develop module, so the eye only appears where holding it does something.
   function PanelEye(props) {
-    const { panelId, title, module, previewable } = props;
+    const { panelId, title, module, previewable, offTransform } = props;
 
     // Hooks must run unconditionally (rules of hooks) — decide visibility after.
     const held = useDevelopStore((s) => !!s.bypassedPanels[panelId]);
@@ -107,9 +107,15 @@ export function activate(api) {
       setOff(false);
     };
 
-    const label = held
-      ? `Previewing “${title}” off — release to restore`
-      : `Hold to preview “${title}” off`;
+    // A tone mapper's panel previews off with another tone mapper (Safelight
+    // 3.2.11 names it), which isn't the photo before the edit.
+    const label = offTransform
+      ? held
+        ? `Previewing with the ${offTransform} tone mapper in place of “${title}” — release to restore`
+        : `Hold to see the photo with the ${offTransform} tone mapper in place of “${title}”`
+      : held
+        ? `Previewing “${title}” off — release to restore`
+        : `Hold to preview “${title}” off`;
 
     return h(
       api.ui.Button,

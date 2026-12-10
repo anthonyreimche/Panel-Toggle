@@ -97,7 +97,7 @@ test("the held icon stays at primary text rather than the accent fill", () => {
 test("the manifest asks for the Safelight that has the header icon button", () => {
   const manifest = JSON.parse(readFileSync(new URL("../safelight.json", import.meta.url), "utf8"));
   assert.equal(manifest.minAppVersion, "3.2.9");
-  assert.equal(manifest.version, "1.1.0");
+  assert.equal(manifest.version, "1.2.0");
 });
 
 test("the eye opts out of bare-key shortcuts so a held Space doesn't also toggle canvas zoom", () => {
@@ -135,4 +135,19 @@ test("a right or middle press leaves the panel on and lets the header's menu ope
   let ctxStopped = false;
   button.props.onContextMenu({ preventDefault() {}, stopPropagation() { ctxStopped = true; } });
   assert.equal(ctxStopped, false);
+});
+
+// A tone mapper's panel previews off by drawing with another tone mapper, which
+// can look stronger than the edit; the tooltip says which, so it isn't taken
+// for a before view (SafeLight #375).
+test("on a tone mapper's panel the tooltip names the tone mapper the eye shows", () => {
+  const { render } = mountEye({ title: "3D Colorimetric Film", offTransform: "Built-in" });
+  const label = render().props.title;
+  assert.match(label, /3D Colorimetric Film/);
+  assert.match(label, /Built-in tone mapper/);
+});
+
+test("elsewhere, and on builds that don't say, the tooltip is the plain one", () => {
+  assert.equal(mountEye({ offTransform: null }).render().props.title, "Hold to preview “Basic” off");
+  assert.equal(mountEye().render().props.title, "Hold to preview “Basic” off");
 });

@@ -36,6 +36,11 @@ It is deliberately *hold*, not click:
   their neutral defaults. If one extension owns several panels, holding any one
   of them previews all of that extension's stages off (the panel↔stage link
   isn't exposed to do anything finer).
+- On a **tone mapper's** panel, such as 3D Colorimetric Film, holding the eye
+  shows the photo with the Built-in tone mapper in its place. That isn't the
+  photo before your edit, and on a RAW it can look brighter and harder than
+  the film look, so the eye's tooltip says which tone mapper you're seeing
+  (Safelight 3.2.11 or later).
 
 ## Requirements
 
