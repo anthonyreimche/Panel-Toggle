@@ -1,0 +1,7 @@
+{
+  "Panel Toggle": "面板切换",
+  "Hold to preview “{title}” off": "按住可预览关闭“{title}”后的效果",
+  "Previewing “{title}” off — release to restore": "正在预览关闭“{title}”后的效果——松开即可恢复",
+  "Hold to see the photo with the {toneMapper} tone mapper in place of “{title}”": "按住可查看用 {toneMapper} 色调映射代替“{title}”的照片",
+  "Previewing with the {toneMapper} tone mapper in place of “{title}” — release to restore": "正在预览用 {toneMapper} 色调映射代替“{title}”的效果——松开即可恢复"
+}

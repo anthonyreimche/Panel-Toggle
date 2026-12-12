@@ -7,7 +7,16 @@ import { activate } from "../index.js";
 
 function KitButton() {}
 
-function mountEye(props = {}) {
+// Fills `{name}` placeholders the way core does, recording each key asked for.
+function i18nStub(messages = {}, asked = new Set()) {
+  const t = (key, values) => {
+    asked.add(key);
+    return (messages[key] ?? key).replace(/\{(\w+)\}/g, (token, name) => (values?.[name] === undefined ? token : String(values[name])));
+  };
+  return { t, useT: () => t, language: () => "en", useLanguage: () => "en", onChange: () => () => {} };
+}
+
+function mountEye(props = {}, i18n = i18nStub()) {
   const calls = [];
   const state = {
     bypassedPanels: {},
@@ -29,6 +38,7 @@ function mountEye(props = {}) {
     ui: { Button: KitButton },
     stores: { useDevelopStore },
     registerPanelHeaderAccessory: (c) => { Eye = c.component; },
+    i18n,
   });
   const render = () => Eye({ panelId: "basic", title: "Basic", module: "develop", ...props });
   return { calls, state, render };
@@ -96,8 +106,8 @@ test("the held icon stays at primary text rather than the accent fill", () => {
 
 test("the manifest asks for the Safelight that has the header icon button", () => {
   const manifest = JSON.parse(readFileSync(new URL("../safelight.json", import.meta.url), "utf8"));
-  assert.equal(manifest.minAppVersion, "3.2.9");
-  assert.equal(manifest.version, "1.2.0");
+  assert.equal(manifest.minAppVersion, "3.2.11");
+  assert.equal(manifest.version, "1.3.0");
 });
 
 test("the eye opts out of bare-key shortcuts so a held Space doesn't also toggle canvas zoom", () => {

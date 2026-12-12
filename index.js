@@ -62,6 +62,7 @@ export function activate(api) {
 
     // Hooks must run unconditionally (rules of hooks) — decide visibility after.
     const held = useDevelopStore((s) => !!s.bypassedPanels[panelId]);
+    const t = api.i18n.useT();
     const setOff = React.useCallback(
       (off) => useDevelopStore.getState().setPanelBypass(panelId, off),
       [panelId],
@@ -111,11 +112,11 @@ export function activate(api) {
     // 3.2.11 names it), which isn't the photo before the edit.
     const label = offTransform
       ? held
-        ? `Previewing with the ${offTransform} tone mapper in place of “${title}” — release to restore`
-        : `Hold to see the photo with the ${offTransform} tone mapper in place of “${title}”`
+        ? t("Previewing with the {toneMapper} tone mapper in place of “{title}” — release to restore", { toneMapper: offTransform, title })
+        : t("Hold to see the photo with the {toneMapper} tone mapper in place of “{title}”", { toneMapper: offTransform, title })
       : held
-        ? `Previewing “${title}” off — release to restore`
-        : `Hold to preview “${title}” off`;
+        ? t("Previewing “{title}” off — release to restore", { title })
+        : t("Hold to preview “{title}” off", { title });
 
     return h(
       api.ui.Button,

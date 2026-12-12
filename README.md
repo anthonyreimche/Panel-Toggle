@@ -42,10 +42,17 @@ It is deliberately *hold*, not click:
   the film look, so the eye's tooltip says which tone mapper you're seeing
   (Safelight 3.2.11 or later).
 
+## Languages
+
+From 1.3.0, on Safelight 3.2.11 or newer, the eye's tooltip follows
+Safelight's language: English, French, German, Simplified Chinese and
+Traditional Chinese. The translations are in `locales/`, keyed by the English
+text.
+
 ## Requirements
 
-Safelight 3.2.9 or later (panel header accessories, per-panel preview-off and
-the kit's header icon button).
+Safelight 3.2.11 or later (panel header accessories, per-panel preview-off,
+the kit's header icon button and the extension's translations).
 
 ## Licence
 
